@@ -24,12 +24,13 @@ The expert-manager handles everything:
 ## 📋 System Architecture
 
 ```
-.claude/agents/
-├── expert-manager.md    # Central routing manager (only callable from main)
-└── experts/            # Specialized expert agents
-    ├── vegetables/     # Vegetable experts (tomato, cabbage, carrot, etc.)
-    ├── fish/          # Fish experts (salmon, tuna, mackerel)
-    └── meat/          # Meat experts (beef, pork, chicken)
+.claude/
+├── agents/
+│   └── expert-manager.md    # Central routing manager (only callable from main)
+└── expert-agents/           # Specialized expert agents
+    ├── vegetables/         # Vegetable experts (tomato, cabbage, carrot, etc.)
+    ├── fish/              # Fish experts (salmon, tuna, mackerel)
+    └── meat/              # Meat experts (beef, pork, chicken)
 ```
 
 ## 🎯 How It Works
@@ -70,7 +71,7 @@ The expert-manager handles everything:
 1. Create expert file in appropriate category:
 
    ```
-   .claude/agents/experts/[category]/[name]-expert.md
+   .claude/expert-agents/[category]/[name]-expert.md
    ```
 
 2. Update expert-manager.md mapping:
@@ -103,12 +104,12 @@ When user asks: "How to store fresh salmon?"
 ```
 /workspace/
 ├── .claude/
-│   └── agents/
-│       ├── expert-manager.md      # Central routing manager
-│       └── experts/                # Expert agents directory
-│           ├── vegetables/         # 5 vegetable experts
-│           ├── fish/              # 3 fish experts
-│           └── meat/              # 3 meat experts
+│   ├── agents/
+│   │   └── expert-manager.md      # Central routing manager
+│   └── expert-agents/              # Expert agents directory
+│       ├── vegetables/            # 5 vegetable experts
+│       ├── fish/                 # 3 fish experts
+│       └── meat/                 # 3 meat experts
 ├── CLAUDE.md                      # English usage guide
 ├── CLAUDE_JA.md                   # Japanese usage guide
 └── README.md                      # This file

@@ -24,12 +24,13 @@ expert-managerが全てを処理：
 ## 📋 システムアーキテクチャ
 
 ```
-.claude/agents/
-├── expert-manager.md    # 中央ルーティングマネージャー（メインから唯一呼び出し可能）
-└── experts/            # 専門エキスパートエージェント
-    ├── vegetables/     # 野菜エキスパート（トマト、キャベツ、ニンジンなど）
-    ├── fish/          # 魚エキスパート（サーモン、マグロ、サバ）
-    └── meat/          # 肉エキスパート（牛肉、豚肉、鶏肉）
+.claude/
+├── agents/
+│   └── expert-manager.md    # 中央ルーティングマネージャー（メインから唯一呼び出し可能）
+└── expert-agents/           # 専門エキスパートエージェント
+    ├── vegetables/         # 野菜エキスパート（トマト、キャベツ、ニンジンなど）
+    ├── fish/              # 魚エキスパート（サーモン、マグロ、サバ）
+    └── meat/              # 肉エキスパート（牛肉、豚肉、鶏肉）
 ```
 
 ## 🎯 動作の仕組み
@@ -70,7 +71,7 @@ expert-managerが全てを処理：
 1. 適切なカテゴリにエキスパートファイルを作成：
 
    ```
-   .claude/agents/experts/[カテゴリ]/[名前]-expert.md
+   .claude/expert-agents/[カテゴリ]/[名前]-expert.md
    ```
 
 2. expert-manager.md のマッピングを更新：
@@ -103,12 +104,12 @@ expert-managerが全てを処理：
 ```
 /workspace/
 ├── .claude/
-│   └── agents/
-│       ├── expert-manager.md      # 中央ルーティングマネージャー
-│       └── experts/                # エキスパートエージェントディレクトリ
-│           ├── vegetables/         # 野菜エキスパート5種
-│           ├── fish/              # 魚エキスパート3種
-│           └── meat/              # 肉エキスパート3種
+│   ├── agents/
+│   │   └── expert-manager.md      # 中央ルーティングマネージャー
+│   └── expert-agents/              # エキスパートエージェントディレクトリ
+│       ├── vegetables/            # 野菜エキスパート5種
+│       ├── fish/                 # 魚エキスパート3種
+│       └── meat/                 # 肉エキスパート3種
 ├── CLAUDE.md                      # 英語版使用ガイド
 ├── CLAUDE_JA.md                   # 日本語版使用ガイド
 ├── README.md                      # 英語版README
